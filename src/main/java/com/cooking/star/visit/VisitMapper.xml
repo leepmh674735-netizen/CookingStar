@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cooking.star.visit.VisitMapper">
+
+	<insert id="todayVisit" parameterType="string">
+		INSERT INTO "COOK_VISIT"
+		("VISIT_DATE", "SESSION_ID")
+		VALUES ((NOW() AT TIME ZONE
+		'Asia/Seoul')::date, #{sessionId})
+		ON CONFLICT ("VISIT_DATE",
+		"SESSION_ID")
+		DO NOTHING
+	</insert>
+
+	<select id="getTodayVisitCount" resultType="long">
+		SELECT COUNT(*)
+		FROM
+		"COOK_VISIT"
+		WHERE "VISIT_DATE" = (NOW() AT TIME ZONE
+		'Asia/Seoul')::date
+	</select>
+
+
+	<select id="getTotalMemberCount" resultType="long">
+		SELECT COUNT(*)
+		FROM
+		"COOK_MEMBER"
+	</select>
+
+
+	<select id="getTodayJoinMemberCount" resultType="long">
+		SELECT COUNT(*)
+		FROM "COOK_MEMBER"
+		WHERE "JOIN_DATE"::date = (NOW() AT TIME ZONE
+		'Asia/Seoul')::date
+	</select>
+
+</mapper>

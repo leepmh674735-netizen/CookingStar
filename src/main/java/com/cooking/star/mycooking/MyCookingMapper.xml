@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cooking.star.mycooking.MyCookingMapper">
+
+	<sql id="search_sql">
+		<if
+			test="pager != null and pager.search != null and pager.search != ''">
+			<choose>
+				<when test="pager.kind == 'v2'">"USERNAME"</when>
+				<when test="pager.kind == 'v3'">"COOKING_CONTENTS"</when>
+				<otherwise>"COOKING_TITLE"</otherwise>
+			</choose>
+			LIKE CONCAT('%', #{pager.search}, '%')
+		</if>
+	</sql>
+
+	<select id="getAllCount" parameterType="Pager" resultType="Long">
+		SELECT COUNT("COOKING_NUM")
+		FROM "MY_COOKING"
+		<where>
+			<include refid="search_sql" />
+		</where>
+	</select>
+
+	<insert id="create" parameterType="MyCookingDTO"
+		useGeneratedKeys="true" keyProperty="cookingNum">
+		INSERT INTO "MY_COOKING"
+		("USERNAME", "COOKING_TITLE", "COOKING_RECIPE", "COOKING_CONTENTS",
+		"COOKING_DATE")
+		VALUES (#{username}, #{cookingTitle}, #{cookingRecipe},
+		#{cookingContents}, now() AT TIME ZONE 'Asia/Seoul')
+	</insert>
+
+	<insert id="addFile" parameterType="MyCookingFileDTO">
+		INSERT INTO "COOKING_FILE"
+		("COOKING_NUM", "FILE_NAME", "ORI_NAME")
+		VALUES (#{cookingNum},
+		#{fileName}, #{oriName})
+	</insert>
+
+	<select id="list" resultMap="cookingResult">
+		SELECT *
+		FROM "MY_COOKING" m
+		LEFT JOIN
+		(
+		SELECT DISTINCT ON ("COOKING_NUM")
+		"COOKING_NUM",
+		"FILE_NAME"
+		FROM "COOKING_FILE"
+		ORDER BY "COOKING_NUM", "FILE_NUM" ASC
+		) f
+		USING ("COOKING_NUM")
+		WHERE
+		m."COOKING_DATE" &gt;= ((now() AT TIME ZONE 'Asia/Seoul')::date -
+		INTERVAL '7 day')
+		AND m."COOKING_DATE" &lt; ((now() AT TIME ZONE 'Asia/Seoul')::date +
+		INTERVAL '1 day')
+		ORDER BY m."COOKING_GOOD" DESC, m."COOKING_NUM" DESC
+		LIMIT 4
+	</select>
+
+	<select id="allList" parameterType="Pager"
+		resultMap="cookingResult">
+		SELECT *
+		FROM "MY_COOKING"
+		<where>
+			<include refid="search_sql" />
+		</where>
+		ORDER BY "COOKING_DATE" DESC, "COOKING_GOOD" DESC
+		LIMIT
+		#{pager.perPage} OFFSET #{pager.startNum}
+	</select>
+
+	<resultMap type="MyCookingDTO" id="cookingResult">
+		<id column="COOKING_NUM" property="cookingNum" />
+		<result column="USERNAME" property="username" />
+		<result column="COOKING_TITLE" property="cookingTitle" />
+		<result column="COOKING_RECIPE" property="cookingRecipe" />
+		<result column="COOKING_CONTENTS" property="cookingContents" />
+		<result column="COOKING_DATE" property="cookingDate" />
+		<result column="COOKING_HIT" property="cookingHit" />
+		<result column="COOKING_GOOD" property="cookingGood" />
+
+		<collection property="list" javaType="java.util.List"
+			ofType="MyCookingFileDTO">
+			<id column="FILE_NUM" property="fileNum" />
+			<result column="COOKING_NUM" property="cookingNum" />
+			<result column="FILE_NAME" property="fileName" />
+			<result column="ORI_NAME" property="oriName" />
+		</collection>
+	</resultMap>
+
+	<select id="detail" parameterType="MyCookingDTO"
+		resultMap="cookingResult">
+		SELECT *
+		FROM "MY_COOKING" m
+		LEFT JOIN "COOKING_FILE" f
+		USING ("COOKING_NUM")
+		WHERE
+		"COOKING_NUM" = #{cookingNum}
+	</select>
+
+	<update id="updateHit" parameterType="MyCookingDTO">
+		UPDATE "MY_COOKING"
+		SET
+		"COOKING_HIT" = "COOKING_HIT" + 1
+		WHERE "COOKING_NUM" = #{cookingNum}
+	</update>
+
+	<update id="update" parameterType="MyCookingDTO">
+		UPDATE "MY_COOKING"
+		<set>
+			<if test="cookingTitle != null and cookingTitle != ''">
+				"COOKING_TITLE" = #{cookingTitle},
+			</if>
+			<if test="cookingContents != null and cookingContents != ''">
+				"COOKING_CONTENTS" = #{cookingContents},
+			</if>
+			<if test="cookingRecipe != null">
+				"COOKING_RECIPE" = #{cookingRecipe},
+			</if>
+		</set>
+		WHERE "COOKING_NUM" = #{cookingNum}
+		AND "USERNAME" = #{username}
+	</update>
+
+	<select id="fileDetail" parameterType="long"
+		resultType="MyCookingFileDTO">
+		SELECT *
+		FROM "COOKING_FILE"
+		WHERE "FILE_NUM" = #{fileNum}
+	</select>
+
+	<delete id="deleteFile" parameterType="long">
+		DELETE FROM "COOKING_FILE"
+		WHERE "FILE_NUM" = #{fileNum}
+	</delete>
+
+	<select id="fileCount" parameterType="long" resultType="int">
+		SELECT
+		COUNT(*)
+		FROM "COOKING_FILE"
+		WHERE "COOKING_NUM" = #{cookingNum}
+	</select>
+
+	<delete id="delete" parameterType="MyCookingDTO">
+		DELETE FROM "MY_COOKING"
+		WHERE
+		"COOKING_NUM" = #{cookingNum}
+		AND "USERNAME" = #{username}
+	</delete>
+
+	<select id="fileList" parameterType="long"
+		resultType="MyCookingFileDTO">
+		SELECT *
+		FROM "COOKING_FILE"
+		WHERE "COOKING_NUM" =
+		#{cookingNum}
+	</select>
+
+	<delete id="deleteFileAll" parameterType="long">
+		DELETE FROM
+		"COOKING_FILE"
+		WHERE "COOKING_NUM" = #{cookingNum}
+	</delete>
+
+	<select id="myList" parameterType="Pager"
+		resultMap="cookingResult">
+		SELECT *
+		FROM "MY_COOKING" m
+		LEFT JOIN "COOKING_FILE" c
+		USING ("COOKING_NUM")
+		WHERE
+		"USERNAME" = #{username}
+		ORDER BY "COOKING_NUM" DESC
+		LIMIT
+		#{pager.perPage} OFFSET #{pager.startNum}
+	</select>
+
+	<select id="getCount" parameterType="String" resultType="long">
+		SELECT
+		COUNT(*)
+		FROM "MY_COOKING"
+		WHERE "USERNAME" = #{username}
+	</select>
+
+	<select id="allList2" parameterType="Pager"
+		resultMap="cookingResult">
+		SELECT *
+		FROM "MY_COOKING"
+		<where>
+			<include refid="search_sql" />
+		</where>
+		ORDER BY "COOKING_NUM" DESC
+		LIMIT #{pager.perPage} OFFSET
+		#{pager.startNum}
+	</select>
+
+</mapper>

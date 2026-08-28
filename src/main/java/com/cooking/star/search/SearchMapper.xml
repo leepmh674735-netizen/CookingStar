@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cooking.star.search.SearchMapper">
+
+	<insert id="save" parameterType="SearchDTO">
+		INSERT INTO "COOK_SEARCH" ("SEARCH_TITLE", "LINK", "USERNAME")
+		VALUES (#{searchTitle}, #{link}, #{username})
+	</insert>
+
+	<select id="list" parameterType="SearchDTO"
+		resultType="SearchDTO">
+		SELECT *
+		FROM "COOK_SEARCH"
+		WHERE "USERNAME" = #{username}
+		ORDER BY "SEARCH_NUM" DESC
+	</select>
+
+	<delete id="delete" parameterType="SearchDTO">
+		DELETE FROM "COOK_SEARCH"
+		WHERE "SEARCH_NUM" = #{searchNum}
+		AND "USERNAME" = #{username}
+	</delete>
+
+</mapper>

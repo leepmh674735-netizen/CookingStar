@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cooking.star.buylist.BuyListMapper">
+
+	<!-- 구매 내역 조회 -->
+	<select id="getBuyList"
+		parameterType="com.cooking.star.buylist.BuyListDTO"
+		resultType="com.cooking.star.buylist.BuyListDTO">
+		SELECT
+		"BUY_NUM",
+		"USERNAME",
+		"PRODUCT_PRICE",
+		"PRODUCT_EA",
+		"BUY_PRICE"
+		FROM "BUY_LIST"
+		WHERE "USERNAME" = #{username}
+		ORDER BY "BUY_NUM" DESC
+	</select>
+
+	<!-- 구매 내역 추가 -->
+	<insert id="setBuyList"
+		parameterType="com.cooking.star.buylist.BuyListDTO">
+		INSERT INTO "BUY_LIST" (
+		"BUY_NUM",
+		"USERNAME",
+		"PRODUCT_PRICE",
+		"PRODUCT_EA",
+		"BUY_PRICE"
+		) VALUES (
+		DEFAULT,
+		#{username},
+		#{productPrice},
+		#{productEa},
+		#{buyPrice}
+		)
+	</insert>
+
+</mapper>

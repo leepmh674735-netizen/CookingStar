@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;600;800;900&display=swap');
+
+:root {
+    --primary: #ff6f91; /* Cute Sweet Pink */
+    --secondary: #ffc75f; /* Creamy Pastel Yellow */
+    --light-bg: #fffcf7; /* Warm soft eggshell white */
+    
+    /* Rainbow colors */
+    --rainbow-red: #ff6b6b;
+    --rainbow-orange: #ff9f43;
+    --rainbow-yellow: #feca57;
+    --rainbow-green: #1dd1a1;
+    --rainbow-blue: #48dbfb;
+    --rainbow-purple: #9c88ff;
+    --rainbow-pink: #ff9ff3;
+}
+
+body {
+    font-family: 'Nunito', 'Gaegu', 'Open Sans', sans-serif;
+    background-color: var(--light-bg);
+    color: #4f4f4f;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand h1 {
+    font-family: 'Gaegu', 'Nunito', sans-serif;
+    font-weight: 700;
+}
+
+/* Spinner custom color */
+.spinner-grow.text-primary {
+    background-color: var(--primary) !important;
+}
+
+/* Navigation Bar customization */
+.navbar-light {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 4px dashed var(--rainbow-orange);
+    padding: 10px 0 !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand h1 {
+    font-size: 2.2rem !important;
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    animation: rainbowShift 6s infinite linear;
+    background-size: 400% 400%;
+}
+
+@keyframes rainbowShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.nav-link {
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    color: #555555 !important;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary) !important;
+    transform: translateY(-2px);
+}
+
+.dropdown-menu {
+    border: 3px solid var(--rainbow-pink) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 8px 24px rgba(255, 111, 145, 0.15) !important;
+    overflow: hidden;
+}
+
+.dropdown-item {
+    font-weight: 700;
+    color: #555 !important;
+}
+
+.dropdown-item:hover {
+    background-color: #ffeef2 !important;
+    color: var(--primary) !important;
+}
+
+/* Hero Header styling with floating animation */
+.hero-header {
+    background: linear-gradient(135deg, rgba(255,220,240,0.6) 0%, rgba(220,240,255,0.6) 50%, rgba(220,255,230,0.6) 100%) !important;
+    border-bottom: 6px dashed var(--primary);
+    position: relative;
+    overflow: hidden;
+    padding-top: 150px !important;
+    padding-bottom: 80px !important;
+}
+
+.hero-header::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        radial-gradient(circle, rgba(255, 111, 145, 0.08) 10%, transparent 10.01%),
+        radial-gradient(circle, rgba(255, 199, 95, 0.08) 10%, transparent 10.01%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    pointer-events: none;
+}
+
+/* Text primary custom color */
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-secondary {
+    color: var(--rainbow-orange) !important;
+}
+
+/* Floating emojis container */
+.floating-rainbow-chars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.char-item {
+    position: absolute;
+    font-size: 2.2rem;
+    user-select: none;
+    animation: floatAnim 8s infinite ease-in-out alternate;
+}
+
+@keyframes floatAnim {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    100% { transform: translateY(-30px) rotate(15deg) scale(1.1); }
+}
+
+/* Inputs and Buttons styling */
+input[type="text"], input[type="password"], input[type="email"], select, textarea {
+    border: 3px solid var(--rainbow-blue) !important;
+    border-radius: 30px !important;
+    padding: 12px 20px !important;
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+}
+
+input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 111, 145, 0.25) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary) !important;
+    border: 3px solid var(--primary) !important;
+    color: white !important;
+    font-weight: 900 !important;
+    border-radius: 30px !important;
+    padding: 12px 28px !important;
+    box-shadow: 0 6px 15px rgba(255, 111, 145, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.btn-primary:hover {
+    background-color: #ff477e !important;
+    border-color: #ff477e !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 8px 20px rgba(255, 111, 145, 0.45) !important;
+}
+
+/* Food / Recipe Gallery Cards */
+.featurs-item, .card {
+    border-radius: 24px !important;
+    border: 4px solid transparent !important;
+    background-image: linear-gradient(white, white), linear-gradient(135deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow), var(--rainbow-green), var(--rainbow-blue), var(--rainbow-purple));
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    box-shadow: 0 10px 25px rgba(255, 111, 145, 0.12);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    background-color: white;
+}
+
+.featurs-item:hover, .card:hover {
+    transform: translateY(-10px) rotate(-1.5deg) scale(1.02);
+    box-shadow: 0 16px 35px rgba(255, 111, 145, 0.28);
+}
+
+.featurs-item img, .card img {
+    border-radius: 18px !important;
+    transition: transform 0.5s ease;
+}
+
+.featurs-item:hover img, .card:hover img {
+    transform: scale(1.05);
+}
+
+/* Ranking and Lists */
+.list-group-item {
+    background-color: transparent !important;
+    border-bottom: 2px dashed rgba(255, 111, 145, 0.15) !important;
+    font-weight: 700;
+}
+
+.badge {
+    border-radius: 12px !important;
+    padding: 8px 12px !important;
+    font-size: 0.9rem !important;
+}
+
+.badge.bg-secondary {
+    background-color: var(--secondary) !important;
+    color: #555 !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+/* Custom food icon animations */
+.food-icon-decor {
+    display: inline-block;
+    animation: danceIcon 2s infinite ease-in-out alternate;
+}
+
+@keyframes danceIcon {
+    0% { transform: translateY(0) rotate(-10deg); }
+    100% { transform: translateY(-10px) rotate(10deg); }
+}
+
+/* Footer Section */
+.footer-item {
+    border-top: 5px dashed var(--primary);
+    background-color: #fff0f3 !important;
+}

@@ -1,0 +1,51 @@
+package com.cooking.star.myrecipe;
+
+import java.util.List;
+
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import com.cooking.star.pager.Pager;
+
+@Mapper
+public interface MyRecipeMapper {
+
+	public Long getCount(
+			@Param("pager") Pager pager) throws Exception;
+	
+	public Long getMyCount(
+			@Param("pager") Pager pager,
+			@Param("dto") MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public int create(MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public List<MyRecipeDTO> allList(
+			@Param("pager") Pager pager) throws Exception;
+	
+	public MyRecipeDTO detail(MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public int addRecipeimg(RecipeFileDTO recipeFileDTO) throws Exception;
+	
+	public int update(
+			@Param("dto") MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public int deleteFiles(
+			@Param("deleteFiles") List<Long> deleteFiles) throws Exception;
+	
+	public List<RecipeFileDTO> fileList(
+			@Param("deleteFiles") List<Long> deleteFiles) throws Exception;
+	
+	public List<MyRecipeDTO> myList(
+			@Param("pager") Pager pager, 
+			@Param("dto") MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public int delete(MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public int updateHit(MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public int deleteByManager(MyRecipeDTO myRecipeDTO) throws Exception;
+	
+	public List<MyRecipeDTO> fileListByNums(
+			@Param("recipeNums") List<Long> recipeNums) throws Exception;
+	
+}
